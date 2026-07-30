@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fin-nl2sql-agent"
+version = "0.1.0"
+description = "Natural-language querying of fund data: LangGraph self-repair loop with a layered SQL safety guard."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "langgraph==1.1.9",
+    "fastapi==0.136.1",
+    "uvicorn==0.51.0",
+    "pydantic==2.13.3",
+]
+
+[project.optional-dependencies]
+llm = ["openai==2.32.0"]
+dev = [
+    "pytest==9.1.1",
+    "httpx==0.28.1",
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+include = ["nl2sql*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
