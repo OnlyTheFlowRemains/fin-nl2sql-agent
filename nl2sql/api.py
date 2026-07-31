@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import json
-from typing import Any, Iterator
+from collections.abc import Iterator
+from typing import Any
 
 from fastapi import FastAPI
 from fastapi.responses import StreamingResponse
@@ -43,7 +44,9 @@ def create_app(agent: NL2SQLAgent | None = None) -> FastAPI:
     app = FastAPI(
         title="Financial NL2SQL Agent",
         version="0.1.0",
-        description="Convert natural-language questions about fund data into safe SQL, with self-repair.",
+        description=(
+            "Convert natural-language questions about fund data into safe SQL, with self-repair."
+        ),
     )
     if agent is not None:
         state.agent = agent

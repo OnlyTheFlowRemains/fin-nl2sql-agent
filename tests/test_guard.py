@@ -1,8 +1,8 @@
 from __future__ import annotations
+
 import pytest
-from nl2sql.guard import (
-    UnsafeSQLError, validate, strip_comments, referenced_tables, extract_sql
-)
+
+from nl2sql.guard import UnsafeSQLError, extract_sql, referenced_tables, strip_comments, validate
 
 
 def test_single_select_passes():

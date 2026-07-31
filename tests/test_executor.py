@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 import pytest
+
 from nl2sql.executor import QueryError, QueryExecutor
 from nl2sql.schema import create_database
 

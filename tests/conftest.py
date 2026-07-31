@@ -1,14 +1,16 @@
 from __future__ import annotations
-import sqlite3, sys
+
+import sys
 from pathlib import Path
+
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from nl2sql import MockSQLGenerator, NL2SQLAgent, create_database
-from nl2sql.executor import QueryExecutor
+from nl2sql import MockSQLGenerator, NL2SQLAgent, create_database  # noqa: E402
+from nl2sql.executor import QueryExecutor  # noqa: E402
 
 
 @pytest.fixture(scope="session")

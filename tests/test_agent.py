@@ -1,6 +1,6 @@
 from __future__ import annotations
-import pytest
-from nl2sql import MockSQLGenerator, NL2SQLAgent
+
+from nl2sql import NL2SQLAgent
 from nl2sql.schema import table_names
 
 
